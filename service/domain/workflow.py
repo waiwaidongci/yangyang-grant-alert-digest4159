@@ -1,11 +1,12 @@
 """Expose publication, personal selection, delivery receipts and live inbox actions."""
-from . import delivery, notices, profiles, ranking
+from . import delivery, notices, profiles, ranking, search
 
 
 def configure(db):
     notices.configure(db)
     profiles.configure(db)
     delivery.configure(db)
+    search.configure(db)
 
 
 def publish(db, data):
@@ -138,6 +139,8 @@ ACTIONS = {
     "explain_grant_matches": explain,
     "estimate_grant_audience": estimate_audience,
     "deliver_digest": delivery.deliver,
+    "search_grants": search.start,
+    "search_page": search.turn,
     "digest_receipt": delivery.receipt,
     "delivery_history": delivery.history,
     "subscription_ledger": delivery.subscription_ledger,
